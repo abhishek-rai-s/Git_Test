@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FastAPI Web App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px 25px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f2f2f2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My FastAPI App</h1>
+
+    <form method="post" action="/calculate">
+
+        <label>Enter something:</label>
+
+        <input
+            type="text"
+            name="user_input"
+            placeholder="Type here..."
+        >
+
+        <button type="submit">
+            Calculate
+        </button>
+
+    </form>
+
+    {% if result %}
+        <div class="result">
+            <strong>Result:</strong>
+            {{ result }}
+        </div>
+    {% endif %}
+
+</body>
+</html>
